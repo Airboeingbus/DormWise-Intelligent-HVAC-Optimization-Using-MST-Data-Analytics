@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DormWise — HVAC Optimization Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<div id="site-header">
+  <div id="header-inner">
+    <div id="logo-block">
+      <div id="logo-icon">🏠</div>
+      <div id="logo-text">
+        <h1>DormWise</h1>
+        <p>Intelligent HVAC Optimization &amp; MST Analytics System v1.0</p>
+      </div>
+    </div>
+    <div style="text-align:right; color:#aaccff; font-size:10px;">
+      <div id="live-time" style="font-size:13px; font-weight:bold; color:#ffffff;"></div>
+      <div>Campus Energy Monitor</div>
+      <div style="margin-top:3px;">
+        <span class="badge badge-green">● SYSTEM ONLINE</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Navigation ── -->
+<div id="site-nav">
+  <div id="nav-inner">
+    <a href="index.html" class="active">🏠 Dashboard</a>
+    <a href="hostel1.html">H1 — First Year</a>
+    <a href="hostel2.html">H2 — Second Year</a>
+    <a href="hostel3.html">H3 — Third Year</a>
+    <a href="#mst-section">MST Analysis</a>
+    <a href="#energy-section">Energy Forecast</a>
+    <a href="#hotspots-section">Thermal Hotspots</a>
+  </div>
+</div>
+
+<!-- ── Ticker ── -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item">📍 Chennai-Tiruvallur Campus | April-May Peak: 38–42°C outdoor</span>
+    <span class="ticker-item">🔥 H2 HOTTEST: No trees + open playground = full sun heat island</span>
+    <span class="ticker-item">🌡️ H1: Lab AC units below pump heat up to 2nd floor hostel rooms</span>
+    <span class="ticker-item">🍽️ H3 Mess: All 1,600 students (H1+H2+H3) eat here — peak at 7AM, 12PM, 7PM</span>
+    <span class="ticker-item">🌳 H3 Right Side: Good tree cover → cooler | Left Side: Canteen heat source</span>
+    <span class="ticker-item">⚡ Campus Fan Energy Today: ~142 kWh | Waste: ~28%</span>
+    <span class="ticker-item">📍 Chennai-Tiruvallur Campus | April-May Peak: 38–42°C outdoor</span>
+    <span class="ticker-item">🔥 H2 HOTTEST: No trees + open playground = full sun heat island</span>
+    <span class="ticker-item">🌡️ H1: Lab AC units below pump heat up to 2nd floor hostel rooms</span>
+    <span class="ticker-item">🍽️ H3 Mess: All 1,600 students (H1+H2+H3) eat here — peak at 7AM, 12PM, 7PM</span>
+  </div>
+</div>
+
+<!-- ── Page Wrap ── -->
+<div id="page-wrap">
+
+  <!-- ── Sidebar ── -->
+  <div id="sidebar">
+
+    <div class="sidebar-box">
+      <div class="box-title">🏘️ Hostels</div>
+      <ul>
+        <li><a href="index.html" class="active">📊 Campus Overview</a></li>
+        <li><a href="hostel1.html">🏠 H1 — First Year</a></li>
+        <li><a href="hostel2.html">🏠 H2 — Second Year</a></li>
+        <li><a href="hostel3.html">🏠 H3 — Third Year</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-box">
+      <div class="box-title">⚙️ Analysis Tools</div>
+      <ul>
+        <li><a href="#mst-section">📐 MST Viewer</a></li>
+        <li><a href="#hotspots-section">🔥 Hotspot Map</a></li>
+        <li><a href="#energy-section">⚡ Energy Forecast</a></li>
+        <li><a href="#clusters-section">🗺️ Thermal Clusters</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-box">
+      <div class="box-title">📈 Live Stats</div>
+      <div style="padding: 8px;">
+        <div style="font-size:10px; color:#334466; margin-bottom:6px; font-weight:bold;">Campus Fan Usage</div>
+        <div class="progress-bar-wrap" style="margin-bottom:4px;">
+          <div class="progress-bar-fill" style="width: 71%"></div>
+        </div>
+        <div style="font-size:9px; color:#6677aa; margin-bottom:10px;">284 / 400 fans active (71%)</div>
+
+        <div style="font-size:10px; color:#334466; margin-bottom:6px; font-weight:bold;">H1 Occupancy</div>
+        <div class="progress-bar-wrap" style="margin-bottom:4px;">
+          <div class="progress-bar-fill orange" style="width: 62%"></div>
+        </div>
+        <div style="font-size:9px; color:#6677aa; margin-bottom:10px;">310 / 500 students (62%)</div>
+
+        <div style="font-size:10px; color:#334466; margin-bottom:6px; font-weight:bold;">Energy Waste</div>
+        <div class="progress-bar-wrap" style="margin-bottom:4px;">
+          <div class="progress-bar-fill red" style="width: 28%"></div>
+        </div>
+        <div style="font-size:9px; color:#6677aa;">28% wasted today</div>
+      </div>
+    </div>
+
+    <div class="sidebar-box">
+      <div class="box-title">🔔 Alerts</div>
+      <div style="padding: 6px 8px; display:flex; flex-direction:column; gap:4px;" id="alert-feed">
+        <div class="alert alert-error" style="margin:0;">H2 playground side: 46°C surface temp</div>
+        <div class="alert alert-error" style="margin:0;">H1 AC lab exhaust heating 2nd floor</div>
+        <div class="alert alert-warn" style="margin:0;">H3 mess peak traffic 12:00–1:40 PM</div>
+        <div class="alert alert-warn" style="margin:0;">H3 canteen left side: +3°C above avg</div>
+        <div class="alert alert-info" style="margin:0;">H3 right side (trees): coolest zone</div>
+        <div class="alert alert-success" style="margin:0;">MST recalculated — 12 zones active</div>
+      </div>
+    </div>
+
+    <div class="sidebar-box">
+      <div class="box-title">ℹ️ About</div>
+      <div style="padding:8px; font-size:10px; color:#334466; line-height:1.6;">
+        <b>DormWise</b> — Chennai-Tiruvallur campus, Tamil Nadu.<br/>
+        April-May outdoor: <b>38–42°C</b>, humidity ~72%.<br/><br/>
+        H1: 2nd floor, AC labs below push heat up.<br/>
+        H2: Ground floor, open playground — <b>hottest</b>.<br/>
+        H3: GF mess feeds all 1,600 students.<br/><br/>
+        <b>Stack:</b> Python · NetworkX · scikit-learn · Flask · D3.js<br/><br/>
+        <b>Algorithms:</b> Kruskal's MST · Betweenness Centrality · Random Forest
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Main Content ── -->
+  <div id="main-content">
+
+    <!-- Campus Stats -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>📊 Campus Overview — Real-time Energy &amp; Thermal Summary</h2>
+        <div class="panel-controls">
+          <span style="background:#ffcc00;" title="Minimise"></span>
+          <span style="background:#ff4422;" title="Close"></span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-val">1,600</span>
+            <span class="stat-label">Total Students</span>
+          </div>
+          <div class="stat-box orange">
+            <span class="stat-val">~332</span>
+            <span class="stat-label">Total Rooms</span>
+          </div>
+          <div class="stat-box red">
+            <span class="stat-val">40°C+</span>
+            <span class="stat-label">Outdoor (Apr-May)</span>
+          </div>
+          <div class="stat-box red">
+            <span class="stat-val">72%</span>
+            <span class="stat-label">Humidity</span>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box green">
+            <span class="stat-val">78.3%</span>
+            <span class="stat-label">MST Efficiency</span>
+          </div>
+          <div class="stat-box red">
+            <span class="stat-val">46°C</span>
+            <span class="stat-label">H2 Peak Temp</span>
+          </div>
+          <div class="stat-box orange">
+            <span class="stat-val">12</span>
+            <span class="stat-label">Thermal Zones</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">Chennai-<br/>Tiruvallur</span>
+            <span class="stat-label">Location</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hostel Cards -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>🏘️ Hostel Status Overview</h2>
+      </div>
+      <div class="panel-body">
+        <div class="hostel-grid">
+
+          <a class="hostel-card" href="hostel1.html">
+            <div class="hostel-card-header">🏠 H1 — First Year Hostel</div>
+            <div class="hostel-card-body">
+              <div class="metric"><span>Students</span><span class="val">500</span></div>
+              <div class="metric"><span>Rooms</span><span class="val">~100</span></div>
+              <div class="metric"><span>Location</span><span class="val">2nd Floor</span></div>
+              <div class="metric"><span>Avg Temp</span><span class="val">43.1°C</span></div>
+              <div class="metric"><span>Heat Source</span><span class="val">AC Labs Below</span></div>
+              <div class="metric"><span>Tree Cover</span><span class="val">Partial (cyclone)</span></div>
+              <div class="metric"><span>Status</span><span class="val"><span class="badge badge-orange">MODERATE</span></span></div>
+            </div>
+            <div class="hostel-card-footer">
+              <span class="btn btn-sm">View Details →</span>
+            </div>
+          </a>
+
+          <a class="hostel-card" href="hostel2.html">
+            <div class="hostel-card-header">🏠 H2 — Second Year Hostel</div>
+            <div class="hostel-card-body">
+              <div class="metric"><span>Students</span><span class="val">500</span></div>
+              <div class="metric"><span>Rooms</span><span class="val">~100</span></div>
+              <div class="metric"><span>Location</span><span class="val">Ground Floor</span></div>
+              <div class="metric"><span>Avg Temp</span><span class="val">46.0°C</span></div>
+              <div class="metric"><span>Heat Source</span><span class="val">Open Playground</span></div>
+              <div class="metric"><span>Tree Cover</span><span class="val">None ❌</span></div>
+              <div class="metric"><span>Status</span><span class="val"><span class="badge badge-red">HOTTEST</span></span></div>
+            </div>
+            <div class="hostel-card-footer">
+              <span class="btn btn-sm">View Details →</span>
+            </div>
+          </a>
+
+          <a class="hostel-card" href="hostel3.html">
+            <div class="hostel-card-header">🏠 H3 — Third Year Hostel</div>
+            <div class="hostel-card-body">
+              <div class="metric"><span>Students</span><span class="val">~600</span></div>
+              <div class="metric"><span>Rooms</span><span class="val">~132</span></div>
+              <div class="metric"><span>Location</span><span class="val">GF + F1–F4</span></div>
+              <div class="metric"><span>Avg Temp</span><span class="val">42.5°C</span></div>
+              <div class="metric"><span>Heat Source</span><span class="val">Canteen + Mess</span></div>
+              <div class="metric"><span>Tree Cover</span><span class="val">Right side ✅</span></div>
+              <div class="metric"><span>Status</span><span class="val"><span class="badge badge-orange">HIGH LOAD</span></span></div>
+            </div>
+            <div class="hostel-card-footer">
+              <span class="btn btn-sm">View Details →</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- MST Graph Visualization -->
+    <div class="panel" id="mst-section">
+      <div class="panel-header">
+        <h2>📐 MST Graph Visualization — Campus Thermal Backbone</h2>
+        <div>
+          <select id="hostel-select" style="font-size:10px; padding:2px 6px; border:1px solid #4466bb; background:#e0eaff; color:#002266;">
+            <option value="H1">H1 — First Year</option>
+            <option value="H2">H2 — Second Year</option>
+            <option value="H3">H3 — Third Year</option>
+          </select>
+          &nbsp;
+          <button class="btn btn-sm" onclick="renderGraph()">🔄 Refresh</button>
+          &nbsp;
+          <label style="font-size:10px; color:#cce0ff;">
+            <input type="checkbox" id="show-mst" checked /> Show MST edges only
+          </label>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="alert alert-info">
+          <b>Legend:</b>
+          &nbsp;<span style="color:#ff6600; font-weight:bold;">■</span> MST Edges (optimal thermal backbone)
+          &nbsp;<span style="color:#aabb88; font-weight:bold;">■</span> Regular edges
+          &nbsp;<span style="color:#cc2200;">●</span> Hotspot node
+          &nbsp;<span style="color:#0044cc;">●</span> Regular room
+          &nbsp;<span style="color:#006622;">●</span> Common area
+        </div>
+        <div id="graph-container" style="height:420px;">
+          <svg id="graph-svg"></svg>
+        </div>
+        <div style="margin-top:6px; display:flex; gap:8px;">
+          <button class="btn btn-sm" onclick="zoomIn()">🔍 Zoom In</button>
+          <button class="btn btn-sm" onclick="zoomOut()">🔍 Zoom Out</button>
+          <button class="btn btn-sm" onclick="resetZoom()">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Energy Forecast Chart -->
+    <div class="panel" id="energy-section">
+      <div class="panel-header">
+        <h2>⚡ Energy Forecast — 24-Hour Occupancy & Fan Usage</h2>
+        <div>
+          <select id="day-select" style="font-size:10px; padding:2px 6px; border:1px solid #4466bb; background:#e0eaff; color:#002266;">
+            <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+            <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+          </select>
+          &nbsp;
+          <button class="btn btn-sm" onclick="updateChart()">📊 Update</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="chart-wrap">
+          <div class="chart-title">Hourly Occupancy Rate — All Hostels (Monday)</div>
+          <canvas id="occupancy-chart" height="200"></canvas>
+        </div>
+        <div style="margin-top:10px;" class="chart-wrap">
+          <div class="chart-title">Energy Consumption (kWh) vs. Waste — All Hostels</div>
+          <canvas id="energy-chart" height="160"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hotspots Table -->
+    <div class="panel" id="hotspots-section">
+      <div class="panel-header">
+        <h2>🔥 Thermal Hotspots — Top Rooms by Centrality Score</h2>
+      </div>
+      <div class="panel-body">
+        <div class="tab-bar">
+          <div class="tab-item active" onclick="showTab('h1-tab', this)">H1 Hotspots</div>
+          <div class="tab-item" onclick="showTab('h2-tab', this)">H2 Hotspots</div>
+          <div class="tab-item" onclick="showTab('h3-tab', this)">H3 Hotspots</div>
+        </div>
+
+        <div class="tab-content active" id="h1-tab">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Room ID</th><th>Floor</th><th>Composite Score</th>
+                <th>Betweenness</th><th>Degree</th><th>Closeness</th>
+                <th>Avg Temp</th><th>Priority</th><th>Recommendation</th>
+              </tr>
+            </thead>
+            <tbody id="h1-hotspot-rows">
+              <tr><td colspan="10" style="text-align:center; padding:12px;">
+                <span class="loading-spinner"></span> Loading from API...
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tab-content" id="h2-tab">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Room ID</th><th>Floor</th><th>Composite Score</th>
+                <th>Betweenness</th><th>Degree</th><th>Closeness</th>
+                <th>Avg Temp</th><th>Priority</th><th>Recommendation</th>
+              </tr>
+            </thead>
+            <tbody id="h2-hotspot-rows">
+              <tr><td colspan="10" style="text-align:center; padding:12px;">
+                <span class="loading-spinner"></span> Loading...
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tab-content" id="h3-tab">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Room ID</th><th>Floor</th><th>Composite Score</th>
+                <th>Betweenness</th><th>Degree</th><th>Closeness</th>
+                <th>Avg Temp</th><th>Priority</th><th>Recommendation</th>
+              </tr>
+            </thead>
+            <tbody id="h3-hotspot-rows">
+              <tr><td colspan="10" style="text-align:center; padding:12px;">
+                <span class="loading-spinner"></span> Loading...
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thermal Clusters -->
+    <div class="panel" id="clusters-section">
+      <div class="panel-header">
+        <h2>🗺️ Thermal Cluster Analysis — Zone-Based Regulation</h2>
+      </div>
+      <div class="panel-body">
+        <div id="cluster-display">
+          <span class="loading-spinner"></span> Loading cluster data...
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+</div><!-- /page-wrap -->
+
+<!-- ── Footer ── -->
+<div id="site-footer">
+  <b>DormWise HVAC Optimization System</b> &mdash; Built with Python · NetworkX · Flask · D3.js · Chart.js &nbsp;|&nbsp;
+  Graph Theory: Kruskal's MST · Betweenness Centrality · Random Forest Occupancy Prediction &nbsp;|&nbsp;
+  <a href="https://github.com" target="_blank">GitHub</a>
+</div>
+
+<script src="js/dashboard.js"></script>
+<script src="js/graph_viz.js"></script>
+<script src="js/charts.js"></script>
+</body>
+</html>

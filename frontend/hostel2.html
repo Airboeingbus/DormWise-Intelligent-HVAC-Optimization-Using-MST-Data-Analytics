@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>DormWise — H2 Second Year Hostel</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div id="site-header">
+  <div id="header-inner">
+    <div id="logo-block">
+      <div id="logo-icon">🏠</div>
+      <div id="logo-text">
+        <h1>DormWise — H2 Second Year Hostel</h1>
+        <p>H-Shape Dual Corridor · 500 Students · ~100 Rooms · Ground Floor · No Common Rooms</p>
+      </div>
+    </div>
+    <div style="text-align:right; color:#aaccff; font-size:10px;">
+      <div id="live-time" style="font-size:13px; font-weight:bold; color:#ffffff;"></div>
+    </div>
+  </div>
+</div>
+
+<div id="site-nav">
+  <div id="nav-inner">
+    <a href="index.html">🏠 Dashboard</a>
+    <a href="hostel1.html">H1 — First Year</a>
+    <a href="hostel2.html" class="active">H2 — Second Year</a>
+    <a href="hostel3.html">H3 — Third Year</a>
+  </div>
+</div>
+
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">🏠 H2 Layout: H-Shape — two parallel corridors connected by a middle path</span>
+    <span class="ticker-item">📚 Classes: 8:20 AM – 3:30 PM · Slightly more free periods than H1</span>
+    <span class="ticker-item">🌡️ Avg Room Temp: 28.9°C · Middle corridor hottest zone</span>
+    <span class="ticker-item">⚡ Fan type: Ceiling fans only · No common areas</span>
+    <span class="ticker-item">🏠 H2 Layout: H-Shape — two parallel corridors connected by a middle path</span>
+  </div>
+</div>
+
+<div id="page-wrap">
+  <div id="sidebar">
+    <div class="sidebar-box">
+      <div class="box-title">📋 H2 Info</div>
+      <div style="padding:8px; font-size:10px; color:#334466; line-height:1.7;">
+        <b>Floor:</b> Ground Floor<br/>
+        <b>Students:</b> ~500<br/>
+        <b>Sharing:</b> 4–5 per room<br/>
+        <b>Rooms:</b> ~100<br/>
+        <b>Layout:</b> H-Shape (dual corridor)<br/>
+        <b>Cooling:</b> Ceiling fans only<br/>
+        <b>Common:</b> None<br/>
+        <b>Peak hrs:</b> 3:30 PM – 10 PM<br/>
+        <b>Daytime:</b> 25% occupancy (free periods)
+      </div>
+    </div>
+    <div class="sidebar-box">
+      <div class="box-title">🗺️ H2 Layout (H-Shape)</div>
+      <div style="padding:8px;">
+        <svg viewBox="0 0 180 220" width="100%" style="background:#f0f5ff; border:1px solid #aabbdd; border-radius:2px;">
+          <!-- Left corridor -->
+          <rect x="10" y="10" width="18" height="190" fill="#3366cc" rx="2"/>
+          <text x="19" y="110" text-anchor="middle" font-size="6" fill="white" font-family="Verdana" transform="rotate(-90,19,110)">LEFT CORRIDOR</text>
+          <!-- Right corridor -->
+          <rect x="152" y="10" width="18" height="190" fill="#3366cc" rx="2"/>
+          <text x="161" y="110" text-anchor="middle" font-size="6" fill="white" font-family="Verdana" transform="rotate(90,161,110)">RIGHT CORRIDOR</text>
+          <!-- Middle connector -->
+          <rect x="28" y="97" width="124" height="16" fill="#1144aa" rx="2"/>
+          <text x="90" y="108" text-anchor="middle" font-size="7" fill="white" font-family="Verdana">MIDDLE PATH</text>
+          <!-- Left side rooms -->
+          <g fill="#6699dd" stroke="#2244aa" stroke-width="0.5">
+            <rect x="28" y="12" width="40" height="10" rx="1"/><text x="48" y="20" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R201-204</text>
+            <rect x="28" y="26" width="40" height="10" rx="1"/><text x="48" y="34" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R205-208</text>
+            <rect x="28" y="40" width="40" height="10" rx="1"/><text x="48" y="48" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R209-212</text>
+            <rect x="28" y="54" width="40" height="10" rx="1"/><text x="48" y="62" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R213-216</text>
+            <rect x="28" y="68" width="40" height="10" rx="1"/><text x="48" y="76" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R217-220</text>
+            <rect x="28" y="115" width="40" height="10" rx="1"/><text x="48" y="123" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R221-224</text>
+            <rect x="28" y="129" width="40" height="10" rx="1"/><text x="48" y="137" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R225-228</text>
+            <rect x="28" y="143" width="40" height="10" rx="1"/><text x="48" y="151" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R229-232</text>
+            <rect x="28" y="157" width="40" height="10" rx="1"/><text x="48" y="165" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R233-236</text>
+            <rect x="28" y="171" width="40" height="10" rx="1"/><text x="48" y="179" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R237-240</text>
+          </g>
+          <!-- Right side rooms -->
+          <g fill="#6699dd" stroke="#2244aa" stroke-width="0.5">
+            <rect x="112" y="12" width="40" height="10" rx="1"/><text x="132" y="20" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R241-244</text>
+            <rect x="112" y="26" width="40" height="10" rx="1"/><text x="132" y="34" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R245-248</text>
+            <rect x="112" y="40" width="40" height="10" rx="1"/><text x="132" y="48" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R249-252</text>
+            <rect x="112" y="54" width="40" height="10" rx="1"/><text x="132" y="62" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R253-256</text>
+            <rect x="112" y="68" width="40" height="10" rx="1"/><text x="132" y="76" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R257-260</text>
+            <rect x="112" y="115" width="40" height="10" rx="1"/><text x="132" y="123" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R261-264</text>
+            <rect x="112" y="129" width="40" height="10" rx="1"/><text x="132" y="137" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R265-268</text>
+            <rect x="112" y="143" width="40" height="10" rx="1"/><text x="132" y="151" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R269-272</text>
+            <rect x="112" y="157" width="40" height="10" rx="1"/><text x="132" y="165" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R273-276</text>
+            <rect x="112" y="171" width="40" height="10" rx="1"/><text x="132" y="179" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">R277-280</text>
+          </g>
+          <rect x="55" y="200" width="70" height="12" fill="#888" rx="2"/>
+          <text x="90" y="209" text-anchor="middle" font-size="6" fill="white" font-family="Verdana">↓ ENTRANCE</text>
+        </svg>
+        <div style="font-size:9px; color:#6677aa; margin-top:4px;">
+          H-shape: 2 corridors + middle bridge. Rooms on both LEFT and RIGHT sides.
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-box">
+      <div class="box-title">🔔 H2 Alerts</div>
+      <div style="padding:6px 8px; display:flex; flex-direction:column; gap:4px;">
+        <div class="alert alert-success" style="margin:0; font-size:10px;">H2 operating optimally today</div>
+        <div class="alert alert-info" style="margin:0; font-size:10px;">Middle path: highest thermal bridge score</div>
+        <div class="alert alert-warn" style="margin:0; font-size:10px;">R257 cluster: slightly above average temp</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-content">
+
+    <div class="panel">
+      <div class="panel-header"><h2>📊 H2 — Second Year Hostel Stats</h2></div>
+      <div class="panel-body">
+        <div class="stats-row">
+          <div class="stat-box"><span class="stat-val">500</span><span class="stat-label">Students</span></div>
+          <div class="stat-box orange"><span class="stat-val">~100</span><span class="stat-label">Rooms</span></div>
+          <div class="stat-box"><span class="stat-val">28.9°C</span><span class="stat-label">Avg Temp</span></div>
+          <div class="stat-box green"><span class="stat-val">22%</span><span class="stat-label">Daytime Waste</span></div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box"><span class="stat-val">68%</span><span class="stat-label">Daytime Occupancy</span></div>
+          <div class="stat-box"><span class="stat-val">3</span><span class="stat-label">Thermal Zones</span></div>
+          <div class="stat-box"><span class="stat-val">100</span><span class="stat-label">MST Nodes</span></div>
+          <div class="stat-box orange"><span class="stat-val">99</span><span class="stat-label">MST Edges</span></div>
+        </div>
+        <div class="alert alert-info">
+          <b>H2 Key Insight:</b> The H-shape creates a natural thermal bridge at the middle connector.
+          Rooms adjacent to the middle path show higher betweenness centrality and act as thermal distributors.
+          The MST routes energy through both corridors symmetrically.
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><h2>📐 H2 MST Graph — H-Shape Corridor Network</h2></div>
+      <div class="panel-body">
+        <div id="graph-container" style="height:380px;"><svg id="graph-svg"></svg></div>
+        <div style="margin-top:6px; display:flex; gap:8px;">
+          <button class="btn btn-sm" onclick="zoomIn()">🔍 Zoom In</button>
+          <button class="btn btn-sm" onclick="zoomOut()">🔍 Zoom Out</button>
+          <button class="btn btn-sm" onclick="resetZoom()">↺ Reset</button>
+          <label style="font-size:10px; color:#334466; margin-left:8px;">
+            <input type="checkbox" id="show-mst" checked onchange="renderGraph()"> MST edges only
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>⚡ H2 Occupancy — 24h Forecast</h2>
+        <select id="day-select" style="font-size:10px; padding:2px 6px; border:1px solid #4466bb; background:#e0eaff; color:#002266;" onchange="updateH2Chart()">
+          <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+          <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+        </select>
+      </div>
+      <div class="panel-body">
+        <div class="chart-wrap">
+          <div class="chart-title">H2 Hourly Occupancy Rate</div>
+          <canvas id="h2-occ-chart" height="180"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><h2>🔥 H2 Thermal Hotspots</h2></div>
+      <div class="panel-body">
+        <table class="data-table">
+          <thead><tr>
+            <th>#</th><th>Room ID</th><th>Composite</th><th>Betweenness</th>
+            <th>Degree</th><th>Closeness</th><th>Temp</th><th>Priority</th><th>Recommendation</th>
+          </tr></thead>
+          <tbody id="h2-hotspot-table">
+            <tr><td colspan="9" style="text-align:center; padding:10px;"><span class="loading-spinner"></span> Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="site-footer">
+  <b>DormWise HVAC</b> &mdash; H2 Second Year Hostel Detail View &nbsp;|&nbsp;
+  Python · NetworkX · Flask · D3.js · Chart.js
+</div>
+
+<script>
+function updateClock() {
+  const el = document.getElementById("live-time");
+  if (!el) return;
+  el.textContent = new Date().toLocaleTimeString("en-IN", { hour12: false });
+}
+setInterval(updateClock, 1000); updateClock();
+</script>
+<script src="js/graph_viz.js"></script>
+<script>
+async function renderGraph() {
+  const mstOnly = document.getElementById("show-mst")?.checked ?? true;
+  const container = document.getElementById("graph-container");
+  container.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;"><span class="loading-spinner"></span>&nbsp;Loading H2 graph...</div>`;
+  const { nodes, edges } = await fetchGraphData("H2", mstOnly);
+  drawForceGraph(nodes, edges, container);
+}
+renderGraph();
+
+const HOURS = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2,"0")}:00`);
+let h2Chart;
+
+async function updateH2Chart() {
+  const day = document.getElementById("day-select")?.value || "Monday";
+  const isWeekend = ["Saturday","Sunday"].includes(day);
+  let data;
+  try {
+    const res = await fetch(`http://localhost:5000/api/occupancy/H2?day=${day}`);
+    if (!res.ok) throw new Error();
+    const json = await res.json();
+    data = json.forecast.map(f => f.occupancy_rate);
+  } catch {
+    data = HOURS.map((_, h) => {
+      if (h < 6) return 0.95;
+      if (h < 8) return 0.70;
+      if (h < 15) return isWeekend ? 0.80 : 0.25 + Math.random()*0.08;
+      if (h < 21) return 0.82 + Math.random()*0.1;
+      return 0.90;
+    });
+  }
+  const ctx = document.getElementById("h2-occ-chart");
+  if (h2Chart) h2Chart.destroy();
+  h2Chart = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels: HOURS,
+      datasets: [{
+        label: "H2 Occupancy",
+        data: data,
+        borderColor: "#009944",
+        backgroundColor: "rgba(0,153,68,0.2)",
+        borderWidth: 2, tension: 0.4, fill: true, pointRadius: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { font: { family: "Verdana", size: 10 }, color: "#334466" } } },
+      scales: {
+        x: { ticks: { font: { size: 9 }, color: "#6677aa", maxRotation: 45 } },
+        y: { min: 0, max: 1, ticks: { font: { size: 9 }, color: "#6677aa", callback: v => (v*100).toFixed(0)+"%" } }
+      }
+    }
+  });
+}
+
+async function loadH2Hotspots() {
+  let rows;
+  try {
+    const res = await fetch("http://localhost:5000/api/centrality/H2");
+    if (!res.ok) throw new Error();
+    rows = (await res.json()).top_hotspots;
+  } catch {
+    rows = Array.from({length:8},(_,i) => ({
+      room_id:`H2-F0-R${String(i*7+241).padStart(3,"0")}`, floor:0,
+      composite_score:0.82-i*0.08, betweenness:0.7-i*0.07,
+      degree:0.55-i*0.05, closeness:0.6-i*0.06, base_temp:30.8-i*0.4,
+      recommendation:["PRIORITY: Add exhaust","HIGH: Fan scheduling","MEDIUM: Monitor","LOW: Standard"][Math.min(i,3)]
+    }));
+  }
+  const tbody = document.getElementById("h2-hotspot-table");
+  const B = {"PRIORITY":"badge-red","HIGH":"badge-orange","MEDIUM":"badge-yellow","LOW":"badge-green"};
+  tbody.innerHTML = rows.map((h,i) => {
+    const p = h.recommendation.split(":")[0].trim();
+    return `<tr><td>${i+1}</td><td><b>${h.room_id}</b></td>
+      <td><b>${(h.composite_score*100).toFixed(1)}%</b></td>
+      <td>${(h.betweenness*100).toFixed(1)}%</td><td>${(h.degree*100).toFixed(1)}%</td>
+      <td>${(h.closeness*100).toFixed(1)}%</td><td>${h.base_temp.toFixed(1)}°C</td>
+      <td><span class="badge ${B[p]||'badge-blue'}">${p}</span></td>
+      <td style="font-size:9px;">${h.recommendation.split(":").slice(1).join(":").trim()}</td></tr>`;
+  }).join("");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(updateH2Chart, 300);
+  loadH2Hotspots();
+});
+</script>
+</body>
+</html>
